@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-device="none">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>QCM Microbiologie — Ordinateur/Tablette &amp; Téléphone</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --primary-hover: #1d4ed8;
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warning: #d97706;
+  --warning-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --purple: #7c3aed;
+  --purple-soft: #f3e8ff;
+  --teal: #0d9488;
+  --teal-soft: #ccfbf1;
+  --shadow: 0 2px 12px rgba(15, 23, 42, 0.07);
+  --radius: 14px;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: rgba(96, 165, 250, 0.16);
+  --primary-hover: #3b82f6;
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.16);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --purple: #a78bfa;
+  --purple-soft: rgba(167, 139, 250, 0.16);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.16);
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+button, select, input {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+button { cursor: pointer; }
+
+/* ==================== ÉCRAN DE CHOIX D'APPAREIL ==================== */
+#device-gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.gate-box {
+  width: 100%;
+  max-width: 720px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.gate-title {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.gate-sub {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  margin-bottom: 26px;
+}
+.gate-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+.gate-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 20px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: center;
+  transition: all 0.18s;
+  min-height: 180px;
+}
+.gate-btn:hover, .gate-btn:active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-2px);
+}
+.gate-icon { font-size: 3rem; line-height: 1; }
+.gate-label { font-size: 1.18rem; font-weight: 800; color: var(--primary); }
+.gate-desc { font-size: 0.88rem; color: var(--text-muted); }
+
+/* ==================== APPLICATION PRINCIPALE ==================== */
+#app-shell { display: none; }
+html[data-device="desktop"] #device-gate,
+html[data-device="mobile"] #device-gate { display: none; }
+html[data-device="desktop"] #app-shell,
+html[data-device="mobile"] #app-shell { display: block; }
+
+/* BARRE SUPÉRIEURE (STICKY - FIABLE SUR IPAD/SAFARI) */
+header.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+}
+.desktop-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.nav-btn {
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+.nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+.nav-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tool-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+/* BARRE DE NAVIGATION BASSE (MODE TÉLÉPHONE UNIQUEMENT) */
+nav.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.m-nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 10px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-height: 52px;
+  position: relative;
+}
+.m-nav-btn .m-ic { font-size: 1.25rem; line-height: 1.1; }
+.m-nav-btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.m-err-dot {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 99px;
+  display: none;
+}
+
+/* ADAPTATIONS SPÉCIFIQUES AU MODE CHOISI */
+html[data-device="mobile"] .desktop-nav { display: none !important; }
+html[data-device="mobile"] nav.mobile-bottom-nav { display: grid !important; }
+html[data-device="mobile"] main {
+  max-width: 540px;
+  padding: 12px 10px 92px;
+}
+html[data-device="mobile"] .card,
+html[data-device="mobile"] .quiz-card {
+  padding: 14px;
+  border-radius: 14px;
+}
+html[data-device="mobile"] .stats-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+html[data-device="mobile"] .modes-grid,
+html[data-device="mobile"] .patho-grid,
+html[data-device="mobile"] .config-grid {
+  grid-template-columns: 1fr;
+}
+html[data-device="mobile"] .opt-btn {
+  padding: 15px 12px;
+  font-size: 0.96rem;
+  min-height: 56px;
+}
+html[data-device="mobile"] .kbd-hint { display: none; }
+html[data-device="mobile"] .q-pathogen { font-size: 1.15rem; }
+
+/* MAIN CONTAINER (MODE ORDI/TABLETTE PAR DÉFAUT) */
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 18px 60px;
+}
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.18s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* COMPOSANTS COMMUNS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  min-height: 44px;
+  transition: all 0.15s;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-hover); color: #fff; }
+.btn-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.btn-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
+.btn-sm { padding: 7px 12px; font-size: 0.84rem; min-height: 36px; }
+.btn-block { width: 100%; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.badge-bact { background: var(--primary-soft); color: var(--primary); }
+.badge-viro { background: var(--purple-soft); color: var(--purple); }
+.badge-para { background: var(--teal-soft); color: var(--teal); }
+.badge-err { background: var(--danger-soft); color: var(--danger); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: var(--shadow);
+}
+.stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+.stat-val { font-size: 1.6rem; font-weight: 800; color: var(--primary); margin: 4px 0 6px; }
+.prog-bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.3s; }
+
+.modes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.mode-card {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.16s;
+}
+.mode-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+.mode-icon { font-size: 1.7rem; }
+.mode-title { font-size: 1.05rem; font-weight: 800; }
+.mode-desc { font-size: 0.88rem; color: var(--text-muted); }
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.filter-row input, .filter-row select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.94rem;
+  min-height: 44px;
+  flex: 1;
+  min-width: 160px;
+}
+.patho-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.patho-item {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.15s;
+}
+.patho-item:hover { border-color: var(--primary); background: var(--primary-soft); }
+.patho-name { font-weight: 700; font-size: 0.95rem; }
+.patho-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); }
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.field-group { display: flex; flex-direction: column; gap: 6px; }
+.field-group label { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+.field-group select {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.94rem;
+  min-height: 46px;
+}
+
+/* QUIZ ARENA */
+.quiz-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.hud-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.hud-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 0.84rem;
+}
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.q-header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.q-pathogen { font-size: 1.3rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+.q-prompt { font-size: 1.02rem; font-weight: 600; margin-bottom: 16px; }
+.options-list { display: flex; flex-direction: column; gap: 10px; }
+.opt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 52px;
+  word-break: break-word;
+  transition: all 0.14s;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn:disabled { cursor: default; }
+.opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 800;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+.opt-btn.correct { border-color: var(--success) !important; background: var(--success-soft) !important; }
+.opt-btn.correct .opt-key { background: var(--success); color: #fff; border-color: var(--success); }
+.opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-soft) !important; }
+.opt-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+.feedback-box {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+  background: var(--surface-2);
+  font-size: 0.92rem;
+}
+.feedback-box.show { display: block; }
+.feedback-box.fb-ok { border-left-color: var(--success); background: var(--success-soft); }
+.feedback-box.fb-err { border-left-color: var(--danger); background: var(--danger-soft); }
+.quiz-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.kbd-hint { font-size: 0.78rem; color: var(--text-muted); }
+.summary-score { font-size: 2.4rem; font-weight: 900; color: var(--primary); margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<!-- ==================== ÉCRAN DE CHOIX D'APPAREIL ==================== -->
+<div id="device-gate">
+  <div class="gate-box">
+    <div style="font-size:2.4rem;margin-bottom:6px;">🧬</div>
+    <h1 class="gate-title">QCM Microbiologie Médicale</h1>
+    <p class="gate-sub">Choisis ton appareil pour afficher la version adaptée (tu pourras changer à tout moment) :</p>
+    <div class="gate-choices">
+      <button type="button" class="gate-btn" onclick="chooseDevice('desktop')">
+        <span class="gate-icon">💻</span>
+        <span class="gate-label">Ordinateur / Tablette</span>
+        <span class="gate-desc">Version classique complète : onglets directs en haut, grilles larges et raccourcis clavier.</span>
+      </button>
+      <button type="button" class="gate-btn" onclick="chooseDevice('mobile')">
+        <span class="gate-icon">📱</span>
+        <span class="gate-label">Téléphone</span>
+        <span class="gate-desc">Version smartphone : 1 colonne, gros boutons tactiles et barre de navigation en bas au pouce.</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== APPLICATION PRINCIPALE ==================== -->
+<div id="app-shell">
+  <header class="topbar">
+    <button type="button" class="brand-btn" onclick="showView('home')">🧬 QCM Microbio</button>
+
+    <!-- Navigation Ordinateur / Tablette -->
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <button type="button" class="nav-btn active" data-view="home" onclick="showView('home')">🏠 Accueil</button>
+      <button type="button" class="nav-btn" data-view="pathogen" onclick="showView('pathogen')">🎯 Par Pathogène</button>
+      <button type="button" class="nav-btn" data-view="random" onclick="showView('random')">🔀 Aléatoire</button>
+      <button type="button" class="nav-btn" data-view="errors" onclick="showView('errors')">❌ Mes Erreurs <span id="deskErrCount" class="badge badge-err" style="display:none;">0</span></button>
+    </nav>
+
+    <div class="top-tools">
+      <button type="button" class="tool-btn" id="deviceSwitchBtn" onclick="toggleDevice()" title="Changer de version">📱 Téléphone</button>
+      <button type="button" class="tool-btn" id="themeToggle" onclick="toggleTheme()" title="Mode Sombre / Clair">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ACCUEIL -->
+    <section id="view-home" class="view active">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <h1 style="font-size:1.38rem;">Entraînement QCM — Microbiologie</h1>
+          <p style="color:var(--text-muted);font-size:0.88rem;">54 agents (22 Bactério · 18 Viro · 14 Parasito/Myco) issus de tes 16 cours.</p>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" onclick="resetStats()">🗑️ Réinitialiser</button>
+      </div>
+
+      <div class="stats-grid" id="homeStats"></div>
+
+      <div class="modes-grid">
+        <button type="button" class="mode-card" onclick="showView('pathogen')">
+          <span class="mode-icon">🎯</span>
+          <span class="mode-title">1. Mode « Par Pathogène »</span>
+          <span class="mode-desc">Choisis une bactérie, un virus ou un parasite et enchaîne toutes ses caractéristiques.</span>
+        </button>
+        <button type="button" class="mode-card" onclick="showView('random')">
+          <span class="mode-icon">🔀</span>
+          <span class="mode-title">2. Mode « Aléatoire / Mélange »</span>
+          <span class="mode-desc">Filtre par discipline, par caractéristique et par nombre de questions (10, 20, 50, Infini).</span>
+        </button>
+        <button type="button" class="mode-card" onclick="showView('errors')">
+          <span class="mode-icon">❌</span>
+          <span class="mode-title">3. Mode « Mes Erreurs »</span>
+          <span class="mode-desc">Révise uniquement les associations ratées jusqu'à les maîtriser.</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.05rem;margin-bottom:10px;">📊 Maîtrise par discipline</h2>
+        <div id="disciplineMastery"></div>
+      </div>
+    </section>
+
+    <!-- 2. PAR PATHOGÈNE -->
+    <section id="view-pathogen" class="view">
+      <div class="card">
+        <h2 style="font-size:1.18rem;margin-bottom:12px;">🎯 Choisir un pathogène</h2>
+        <div class="filter-row">
+          <select id="pathoDiscFilter" onchange="renderPathogenList()">
+            <option value="all">Toutes disciplines (54)</option>
+            <option value="bacterio">🦠 Bactériologie (22)</option>
+            <option value="viro">🧬 Virologie (18)</option>
+            <option value="parasito">🔬 Parasitologie &amp; Myco (14)</option>
+          </select>
+          <input type="text" id="pathoSearch" placeholder="Rechercher un germe, virus, parasite..." oninput="renderPathogenList()">
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.88rem;font-weight:600;margin-bottom:12px;cursor:pointer;">
+          <input type="checkbox" id="shufflePathoOrder" checked> Mélanger l'ordre des caractéristiques
+        </label>
+        <div class="patho-grid" id="pathoList"></div>
+      </div>
+    </section>
+
+    <!-- 3. ALÉATOIRE -->
+    <section id="view-random" class="view">
+      <div class="card">
+        <h2 style="font-size:1.18rem;margin-bottom:6px;">🔀 Mode Aléatoire / Mélange</h2>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">Configure tes filtres puis lance la session.</p>
+        <div class="config-grid">
+          <div class="field-group">
+            <label for="randDisc">Discipline</label>
+            <select id="randDisc">
+              <option value="all">Toutes disciplines mélangées</option>
+              <option value="bacterio">🦠 Bactériologie uniquement</option>
+              <option value="viro">🧬 Virologie uniquement</option>
+              <option value="parasito">🔬 Parasitologie &amp; Myco uniquement</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="randCat">Type de caractéristique</label>
+            <select id="randCat">
+              <option value="all">Toutes les caractéristiques</option>
+              <option value="struct">Gram / Morphologie / Structure / Classification</option>
+              <option value="trans">Culture / Cycle / Réservoir &amp; Transmission</option>
+              <option value="clin">Pathologies / Clinique / Virulence / Tropisme</option>
+              <option value="diag">Diagnostic (Direct, PCR, Sérologie, Microscopie)</option>
+              <option value="ttt">Traitement / Prévention / Vaccin / Prophylaxie</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="randCount">Nombre de questions</label>
+            <select id="randCount">
+              <option value="10">10 questions</option>
+              <option value="20" selected>20 questions</option>
+              <option value="50">50 questions</option>
+              <option value="0">♾️ Infini (jusqu'à arrêt manuel)</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" onclick="startRandomQuiz()">🚀 Lancer la session QCM</button>
+      </div>
+    </section>
+
+    <!-- 4. MES ERREURS -->
+    <section id="view-errors" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="font-size:1.18rem;">❌ Mes Erreurs — Répétition ciblée</h2>
+            <p style="color:var(--text-muted);font-size:0.86rem;">Chaque association ratée apparaît ici et disparaît dès que tu la réussis.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="startErrBtn" onclick="startErrorQuiz()">🎯 Réviser mes erreurs</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearErrors()">Vider</button>
+          </div>
+        </div>
+        <div id="errorsList"></div>
+      </div>
+    </section>
+
+    <!-- 5. ARÈNE QUIZ -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-hud">
+        <div class="hud-pills">
+          <span class="hud-pill" id="hudProgress">Q 1 / 20</span>
+          <span class="hud-pill" id="hudScore">✅ 0</span>
+          <span class="hud-pill" id="hudStreak">🔥 0</span>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="quitQuiz()">✖ Quitter</button>
+      </div>
+      <div class="prog-bar" style="margin-bottom:14px;"><div class="prog-fill" id="quizProgFill" style="width:0%"></div></div>
+
+      <div class="quiz-card">
+        <div class="q-header" id="qHeader"></div>
+        <div class="q-pathogen" id="qPathogen"></div>
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="options-list" id="qOptions"></div>
+        <div class="feedback-box" id="qFeedback"></div>
+        <div class="quiz-footer">
+          <span class="kbd-hint">⌨️ Touches 1 à 4 pour répondre · Entrée pour continuer</span>
+          <button type="button" class="btn btn-primary" id="nextBtn" style="display:none;" onclick="nextQuestion()">Question suivante ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RÉSUMÉ -->
+    <section id="view-summary" class="view">
+      <div class="card" style="text-align:center;padding:28px 18px;">
+        <h2 id="sumTitle" style="font-size:1.3rem;">Session terminée !</h2>
+        <div class="summary-score" id="sumScore">0 / 0</div>
+        <p id="sumSub" style="color:var(--text-muted);margin-bottom:20px;"></p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="restartLastMode()">🔄 Recommencer</button>
+          <button type="button" class="btn btn-warning" id="sumErrBtn" onclick="startErrorQuiz()">❌ Réviser mes erreurs</button>
+          <button type="button" class="btn" onclick="showView('home')">🏠 Accueil</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navigation Basse Téléphone -->
+  <nav class="mobile-bottom-nav" aria-label="Navigation téléphone">
+    <button type="button" class="m-nav-btn active" data-view="home" onclick="showView('home')">
+      <span class="m-ic">🏠</span><span>Accueil</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-view="pathogen" onclick="showView('pathogen')">
+      <span class="m-ic">🎯</span><span>Pathogènes</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-view="random" onclick="showView('random')">
+      <span class="m-ic">🔀</span><span>Aléatoire</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-view="errors" onclick="showView('errors')">
+      <span class="m-err-dot" id="mobErrCount">0</span>
+      <span class="m-ic">❌</span><span>Erreurs</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+const RAW_DATA = {"bacterio": [{"id": "b1", "name": "Staphylococcus spp. / S. aureus", "family": "Staphylococcaceae", "gram": "Gram +", "morpho": "Cocci", "aero": "Aérobie/Anaérobie facultatif", "gram_morpho": "Coques à Gram positif, sphériques, isolés, en paires, courtes chaînes ou principalement en amas (« grappe de raisin »), immobiles, non sporulés, non capsulés.", "culture": "Gélose au sang : grande hémolyse bêta (S. aureus). Milieu sélectif : Gélose Chapman (7,5 % NaCl — halotolérant).", "reservoir": "Flore commensale / environnement (non détaillé davantage dans les TP).", "virulence": "Hémolysines (grande hémolyse bêta pour S. aureus).", "pathologies": "Infections suppuratives / opportunistes (non détaillé dans les TP).", "diagnostic": "Examen direct (Gram : amas Gram+), culture sur gélose au sang (bêta-hémolyse) et gélose sélective Chapman (7,5 % NaCl).", "traitement": "Antibiothérapie guidée par Gram et antibiogramme.", "prevention": "Asepsie, antisepsie, décontamination hospitalière."}, {"id": "b2", "name": "Streptococcus pyogenes", "family": "Streptococcaceae", "gram": "Gram +", "morpho": "Cocci", "aero": "Anaérobie facultatif", "gram_morpho": "Coques à Gram positif, ronds/ovales, disposés en chaînes.", "culture": "Gélose au sang : grande hémolyse bêta (complète).", "reservoir": "Homme (voies respiratoires supérieures).", "virulence": "Hémolysines (grande hémolyse bêta).", "pathologies": "Pharyngite bactérienne (exsudat pharyngé).", "diagnostic": "Exsudat pharyngé, Gram (chaînes Gram+), culture sur gélose au sang (grande hémolyse bêta).", "traitement": "Antibiothérapie guidée par antibiogramme.", "prevention": "Hygiène / précautions standard."}, {"id": "b3", "name": "Streptococcus agalactiae (SGB)", "family": "Streptococcaceae", "gram": "Gram +", "morpho": "Cocci", "aero": "Anaérobie facultatif", "gram_morpho": "Coques à Gram positif, ronds/ovales, en chaînes.", "culture": "Gélose au sang : petite hémolyse bêta.", "reservoir": "Homme (flore génitale/digestive).", "virulence": "Capsule polysaccharidique (antigène capsulaire), petite hémolyse bêta.", "pathologies": "Méningites (notamment néonatales).", "diagnostic": "Gram, culture gélose au sang (petite hémolyse bêta), détection d'antigènes capsulaires par agglutination au latex (LCR).", "traitement": "Antibiothérapie guidée par Gram et antibiogramme.", "prevention": "Dépistage et prise en charge périnatale."}, {"id": "b4", "name": "Streptococcus pneumoniae (Pneumocoque)", "family": "Streptococcaceae", "gram": "Gram +", "morpho": "Cocci", "aero": "Anaérobie facultatif", "gram_morpho": "Coques à Gram positif, ovales (en forme de flamme de bougie ou lancéolée), disposés par paires (diplocoques), parfois encapsulés.", "culture": "Gélose au sang : hémolyse alpha (incomplète).", "reservoir": "Homme (voies respiratoires).", "virulence": "Capsule (antigènes capsulaires).", "pathologies": "Pneumonie lobaire franche aiguë (typique), méningite bactérienne.", "diagnostic": "Gram (diplocoques lancéolés Gram+), gélose au sang (hémolyse alpha), détection d'antigènes capsulaires dans le LCR par agglutination au latex.", "traitement": "Antibiothérapie guidée par Gram et antibiogramme.", "prevention": "Vaccination (non détaillée dans les TP)."}, {"id": "b5", "name": "Streptocoques oraux", "family": "Streptococcaceae", "gram": "Gram +", "morpho": "Cocci", "aero": "Anaérobie facultatif", "gram_morpho": "Coques à Gram positif en chaînes.", "culture": "Gélose au sang : hémolyse alpha (incomplète).", "reservoir": "Flore commensale buccale.", "virulence": "Hémolyse alpha.", "pathologies": "Flore normale / infections opportunistes.", "diagnostic": "Gram (chaînes Gram+), culture sur gélose au sang (hémolyse alpha).", "traitement": "Selon antibiogramme si pathogène.", "prevention": "Hygiène bucco-dentaire."}, {"id": "b6", "name": "Neisseria gonorrhoeae & N. meningitidis", "family": "Neisseriaceae", "gram": "Gram -", "morpho": "Cocci", "aero": "Aérobie / Capnophile", "gram_morpho": "Diplocoques à Gram négatif en forme de grain de café (N. gonorrhoeae). N. meningitidis : diplocoques Gram- encapsulés.", "culture": "Bactéries fragiles au froid (NE PAS réfrigérer les prélèvements génitaux et LCR).", "reservoir": "Strictement humain.", "virulence": "Capsule (Ag capsulaires pour méningocoque).", "pathologies": "Gonococcie (IST) pour N. gonorrhoeae ; Méningite bactérienne pour N. meningitidis.", "diagnostic": "Examen direct au Gram (diplocoques Gram- en grain de café) ; agglutination au latex des antigènes capsulaires dans le LCR (méningocoque).", "traitement": "Antibiothérapie guidée par Gram et antibiogramme.", "prevention": "Prévention IST / vaccination méningococcique."}, {"id": "b7", "name": "Corynebacterium diphtheriae (Bacille diphtérique)", "family": "Corynebacteriaceae", "gram": "Gram +", "morpho": "Bacille", "aero": "Aérobie facultatif", "gram_morpho": "Bacilles à Gram positif, droits ou légèrement courbés, extrémités renflées, disposés en lettres chinoises, palissades ou lettres angulaires.", "culture": "Recherche spécifique sur demande clinique (exsudat pharyngé).", "reservoir": "Homme (voies respiratoires supérieures).", "virulence": "Toxine diphtérique (mise en évidence par précipitation / neutralisation).", "pathologies": "Diphtérie (angine pseudomembraneuse).", "diagnostic": "Frottis Gram (lettres chinoises), Test d'Elek (précipitation en gélose avec papier filtre d'antitoxine), neutralisation antitoxique, Réaction intradermique de Schick (immunité antitoxique).", "traitement": "Antitoxine (neutralisation) + antibiothérapie.", "prevention": "Vaccination antidiphtérique (contrôle immunité par réaction de Schick)."}, {"id": "b8", "name": "Bacillus spp. (B. atrophaeus, Geobacillus stearothermophilus)", "family": "Bacillaceae", "gram": "Gram +", "morpho": "Bacille sporulé", "aero": "Aérobie", "gram_morpho": "Grands bacilles à Gram positif, extrémités coupées droites, disposés en chaînes. Spore ovale, centrale, non déformante (≤ diamètre du bacille).", "culture": "Milieux usuels. Spores très résistantes (niveau maximal de résistance à la décontamination).", "reservoir": "Environnement / sol.", "virulence": "Endospore très résistante.", "pathologies": "Usage clé en TP : contrôle biologique de stérilisation.", "diagnostic": "Gram + coloration spéciale des spores. Témoins biologiques : B. atrophaeus (étuve 180 °C) ; Geobacillus stearothermophilus (autoclave 121/134 °C).", "traitement": "Non applicable pour les souches témoins.", "prevention": "Stérilisation obligatoire (chaleur sèche/humide) pour détruire les spores."}, {"id": "b9", "name": "Clostridium tetani", "family": "Clostridiaceae", "gram": "Gram +", "morpho": "Bacille sporulé", "aero": "Anaérobie strict", "gram_morpho": "Bacilles à Gram positif avec spore ronde, terminale, déformante.", "culture": "Anaérobiose stricte.", "reservoir": "Environnement / sol (spores).", "virulence": "Toxine tétanique (neutralisable par antitoxine).", "pathologies": "Tétanos.", "diagnostic": "Microscopie (Gram : spore ronde terminale déformante), réaction de neutralisation de la toxine.", "traitement": "Antitoxine (sérothérapie) + antibiothérapie.", "prevention": "Vaccination antitétanique, stérilisation du matériel critique."}, {"id": "b10", "name": "Clostridium spp. & Clostridium difficile", "family": "Clostridiaceae", "gram": "Gram +", "morpho": "Bacille sporulé", "aero": "Anaérobie strict", "gram_morpho": "Bacilles à Gram positif avec spore ovale, subterminale, déformante.", "culture": "Anaérobiose stricte.", "reservoir": "Tube digestif (pathogène opportuniste/conditionnel pour C. difficile).", "virulence": "Toxines A et B (C. difficile), toxine botulique (C. botulinum).", "pathologies": "Colite/diarrhée post-antibiotique (C. difficile), botulisme (C. botulinum).", "diagnostic": "C. difficile : test immunochromatographique rapide dans les selles (GDH + Toxines A et B) pour évaluer le phénotype pathogène.", "traitement": "Selon espèce / toxine.", "prevention": "Décontamination sporicides, bon usage des antibiotiques."}, {"id": "b11", "name": "Listeria monocytogenes", "family": "Listeriaceae", "gram": "Gram +", "morpho": "Bacille", "aero": "Anaérobie facultatif", "gram_morpho": "Bacille à Gram positif.", "culture": "Gélose au sang : petite hémolyse bêta.", "reservoir": "Environnement / aliments.", "virulence": "Petite hémolyse bêta.", "pathologies": "Listériose (non détaillée dans les TP).", "diagnostic": "Culture sur gélose au sang (petite hémolyse bêta).", "traitement": "Selon antibiogramme.", "prevention": "Hygiène alimentaire / pasteurisation."}, {"id": "b12", "name": "Mycobacterium tuberculosis", "family": "Mycobacteriaceae", "gram": "BAAR", "morpho": "Bacille", "aero": "Aérobie strict", "gram_morpho": "BAAR (Bacilles Acido-Alcoolo-Résistants) : colorés en rouge au Ziehl-Neelsen (non BAAR en bleu).", "culture": "Croissance lente (semaines). Résistance élevée aux désinfectants (2e rang après les spores).", "reservoir": "Homme (voie aérienne).", "virulence": "Paroi riche en acides mycoliques (résistance acido-alcoolique et aux désinfectants bas niveau).", "pathologies": "Tuberculose (réaction inflammatoire à dominance lymphocytaire).", "diagnostic": "Direct : Ziehl-Neelsen (BAAR rouges), culture lente. Indirect : Test IGRA (IFN-γ lymphocytes T mémoire) ; IDR à la tuberculine / Mantoux (hypersensibilité type IV, ~4 sem, seuils ≥5/≥10/≥15 mm).", "traitement": "Antituberculeux (non détaillé dans les TP).", "prevention": "Filtres HEPA, décontamination de haut niveau, dépistage IGRA/Mantoux."}, {"id": "b13", "name": "Escherichia coli, Klebsiella pneumoniae, Enterobacter spp.", "family": "Enterobacteriaceae", "gram": "Gram -", "morpho": "Bacille", "aero": "Anaérobie facultatif", "gram_morpho": "Bacilles à Gram négatif (K. pneumoniae souvent encapsulé).", "culture": "Gélose MacConkey (sels biliaires + cristal violet) : Lactose POSITIF. Gélose CLED (lactose+). K. pneumoniae : colonies muqueuses sur gélose au sang. Identification : TSI, MIU, Citrate de Simmons.", "reservoir": "Tube digestif (microbiote indigène).", "virulence": "Capsule (K. pneumoniae).", "pathologies": "Infections urinaires (seuil pathologique + leucocyturie), infections opportunistes.", "diagnostic": "Gram (bacilles Gram-), MacConkey (Lactose+), CLED, milieux d'identification (TSI, MIU, Citrate).", "traitement": "Selon antibiogramme.", "prevention": "Hygiène, décontamination."}, {"id": "b14", "name": "Salmonella enterica, Shigella spp., Proteus spp.", "family": "Enterobacteriaceae", "gram": "Gram -", "morpho": "Bacille", "aero": "Anaérobie facultatif", "gram_morpho": "Bacilles à Gram négatif.", "culture": "MacConkey : Lactose NÉGATIF. Gélose Hektoen (sels biliaires, H₂S). Enrichissement Salmonella : Bouillon sélénite acide de sodium. Proteus : cultures envahissantes (essaimage). Identification : TSI, MIU, Citrate, Phénylalanine désaminase, Lysine.", "reservoir": "Tube digestif / aliments contaminés (pathogènes stricts pour Salmonella/Shigella).", "virulence": "Facteurs d'invasion digestive.", "pathologies": "Infections digestives (coproculture) ; infections urinaires (Proteus).", "diagnostic": "Coproculture (réfrigérer selles si >2 h), enrichissement au bouillon sélénite (Salmonella), isolement MacConkey (Lactose-) / Hektoen, milieux TSI/MIU.", "traitement": "Selon antibiogramme.", "prevention": "Hygiène alimentaire, ébullition/pasteurisation."}, {"id": "b15", "name": "Pseudomonas aeruginosa (Bacille pyocyanique)", "family": "Pseudomonadaceae", "gram": "Gram -", "morpho": "Bacille", "aero": "Aérobie strict", "gram_morpho": "Bacille à Gram négatif.", "culture": "Production caractéristique de pigment diffusible dans le milieu de culture et odeur particulière.", "reservoir": "Environnement humide / milieu hospitalier.", "virulence": "Pigments diffusibles, résistance environnementale.", "pathologies": "Infections associées aux soins / opportunistes.", "diagnostic": "Gram (bacille Gram-), culture montrant pigment diffusible et odeur caractéristique.", "traitement": "Selon antibiogramme.", "prevention": "Ne jamais réutiliser les solutions désinfectantes (sélection de souches résistantes)."}, {"id": "b16", "name": "Vibrio cholerae", "family": "Vibrionaceae", "gram": "Gram -", "morpho": "Vibrion", "aero": "Aérobie facultatif", "gram_morpho": "Bacille Gram négatif incurvé (vibrion).", "culture": "Milieu d'enrichissement liquide spécifique : Eau alcaline peptonée.", "reservoir": "Eau contaminée / Homme.", "virulence": "Entérotoxine (non détaillée dans les TP).", "pathologies": "Choléra (infection digestive).", "diagnostic": "Coproculture avec enrichissement en eau alcaline peptonée.", "traitement": "Réhydratation + antibiothérapie.", "prevention": "Hygiène de l'eau (ébullition 100 °C / 30 min)."}, {"id": "b17", "name": "Haemophilus influenzae (type b)", "family": "Pasteurellaceae", "gram": "Gram -", "morpho": "Coccobacille", "aero": "Aérobie facultatif / Capnophile", "gram_morpho": "Coccobacilles à Gram négatif, parfois encapsulés.", "culture": "Exigeant nutritionnel (milieux enrichis, ex. gélose au chocolat).", "reservoir": "Homme (voies respiratoires).", "virulence": "Capsule de type b (antigène capsulaire).", "pathologies": "Pneumonie lobaire typique, méningite bactérienne.", "diagnostic": "Gram (coccobacilles Gram-), culture enrichie, agglutination au latex des antigènes capsulaires dans le LCR (Hib).", "traitement": "Antibiothérapie guidée par antibiogramme.", "prevention": "Vaccination Hib."}, {"id": "b18", "name": "Helicobacter pylori", "family": "Helicobacteraceae", "gram": "Gram -", "morpho": "Bacille spiralé", "aero": "Microaérophile", "gram_morpho": "Bacille Gram négatif (microaérophile).", "culture": "Atmosphère microaérophile.", "reservoir": "Estomac humain.", "virulence": "Colonisation gastrique.", "pathologies": "Infections gastriques.", "diagnostic": "Détection rapide d'antigènes spécifiques par immunochromatographie (selles).", "traitement": "Non détaillé dans les TP.", "prevention": "Hygiène."}, {"id": "b19", "name": "Mycoplasma pneumoniae", "family": "Mycoplasmataceae", "gram": "Sans paroi", "morpho": "Pléomorphe", "aero": "Aérobie / Anaérobie facultatif", "gram_morpho": "Dépourvu de paroi (non visible au Gram classique).", "culture": "Difficile à cultiver en routine.", "reservoir": "Homme (voies respiratoires).", "virulence": "Pathogène primaire de l'interstitium pulmonaire.", "pathologies": "Pneumonie atypique primaire (pneumonie interstitielle).", "diagnostic": "Direct : PCR / RT-PCR multiplex (FilmArray Respiratory Panel). Indirect : Sérologie ELISA (IgM, IgG sur 2 sérums à 14 jours → séroconversion ou dynamique ×4), IF, RFC.", "traitement": "Non détaillé dans les TP.", "prevention": "Mesures d'hygiène respiratoire."}, {"id": "b20", "name": "Chlamydia spp. (C. pneumoniae, C. psittaci)", "family": "Chlamydiaceae", "gram": "Intracellulaire strict", "morpho": "Intracellulaire", "aero": "Intracellulaire strict", "gram_morpho": "Cycle biphasique : Corps élémentaires (EB, extracellulaires infectieux, 0-6 h) et Corps réticulés (RB, division intracellulaire, 12-24 h ; lyse 48-72 h).", "culture": "Incultivable sur milieu acellulaire ! Culture uniquement sur cellules vivantes (cellules McCoy ou HeLa) ou sac vitellin d'œuf embryonné.", "reservoir": "Homme (C. pneumoniae) / Oiseaux (C. psittaci).", "virulence": "Parasitisme intracellulaire obligatoire.", "pathologies": "Pneumonie atypique primaire (C. pneumoniae, C. psittaci).", "diagnostic": "Direct : PCR multiplex (FilmArray), culture cellulaire (McCoy/HeLa). Indirect : sérologie ELISA, IF, RFC.", "traitement": "Non détaillé dans les TP.", "prevention": "Hygiène respiratoire."}, {"id": "b21", "name": "Rickettsia spp. (R. rickettsii) & Coxiella burnetii", "family": "Rickettsiaceae / Coxiellaceae", "gram": "Intracellulaire strict", "morpho": "Intracellulaire", "aero": "Intracellulaire strict", "gram_morpho": "Bactéries strictement intracellulaires (coloration de Giemenz en culture cellulaire).", "culture": "Incultivable sur milieu acellulaire ! Culture sur cellules vivantes, souris (voie intrapéritonéale), œufs embryonnés (sac vitellin).", "reservoir": "Zoonose / arthropodes (non détaillé dans les TP).", "virulence": "Parasitisme intracellulaire strict.", "pathologies": "Pneumonie atypique primaire (Coxiella burnetii).", "diagnostic": "Direct : PCR, culture cellulaire (coloration Giemenz). Indirect : Sérologie (ELISA, IF, RFC).", "traitement": "Non détaillé dans les TP.", "prevention": "Mesures vétérinaires / hygiène."}, {"id": "b22", "name": "Spirochètes (Borrelia, Tréponème, Leptospire)", "family": "Spirochaetaceae / Leptospiraceae", "gram": "Gram - (fins)", "morpho": "Spiralée", "aero": "Variable", "gram_morpho": "Bactéries spiralées très fines, mobiles.", "culture": "Non cultivables ou culture très difficile en routine.", "reservoir": "Homme (Syphilis/Tréponème) ou animaux/vecteurs.", "virulence": "Mobilité caractéristique.", "pathologies": "Syphilis (dépistage chez donneurs de sang), borréliose, leptospirose.", "diagnostic": "Observation de la mobilité à l'état frais en microscopie sur fond noir ; sérologie (dépistage donneurs de sang pour syphilis).", "traitement": "Non détaillé dans les TP.", "prevention": "Dépistage des donneurs de sang."}], "viro": [{"id": "v1", "name": "Virus Influenza A et B (Grippe)", "family": "Orthomyxoviridae", "acid": "ARN", "env": "Enveloppé", "trans_cat": "Respiratoire", "vaccin_cat": "Oui", "structure": "Virus à ARN, enveloppé, glycoprotéines H (Hémagglutinine) et N (Neuraminidase) définissant les sous-types de type A (ex. H1N1, H7N7).", "reservoir": "Homme (et animaux pour type A : ex. équin). Transmission respiratoire (gouttelettes).", "tropisme": "Voies respiratoires supérieures et inférieures (migration de proche en proche). Réplication dans l'épithélium respiratoire.", "pathologies": "Grippe (début brutal, fièvre 39 °C, myalgies intenses, AEG). Formes sévères : pneumonie interstitielle atypique primaire, décès.", "diagnostic": "Prélèvement J1-J3 en VTM (exsudat nasopharyngé, LBA). Direct : qRT-PCR (référence), TDR immunochromato (Ag A/B), ELISA, IF, culture cellulaire (ECP 4-10 j, hémadsorption) / œuf embryonné (cavités amniotique et allantoïde ; titrage RH, sous-typage RIH). Indirect : ELISA (type A/B) et RIH (sous-type) sur 2 sérums à 2-3 sem (séroconversion ou ×4).", "traitement": "Symptomatique / antiviraux (non détaillés dans les TP).", "prevention": "Vaccination antigrippale (souches identifiées par isolement viral)."}, {"id": "v2", "name": "SARS-CoV-2 (Coronavirus)", "family": "Coronaviridae", "acid": "ARN", "env": "Enveloppé", "trans_cat": "Respiratoire", "vaccin_cat": "Oui", "structure": "Virus à ARN, enveloppé.", "reservoir": "Homme. Transmission respiratoire.", "tropisme": "Voies respiratoires supérieures et inférieures (interstitium pulmonaire).", "pathologies": "Rhume / infection respiratoire aiguë, pneumonie atypique primaire.", "diagnostic": "Direct : RT-PCR (référence, très sensible/spécifique, panels multiplex ex. EURORealTime / FilmArray), TDR immunochromatographique antigénique (dépistage symptomatiques). Indirect : sérologie IgM (aiguë récente) et IgG (immunité naturelle ou vaccinale).", "traitement": "Non détaillé dans les TP.", "prevention": "Vaccination (induit des IgG anti-SARS-CoV-2), mesures barrières."}, {"id": "v3", "name": "VRS, Parainfluenza, Adénovirus, Rhinovirus", "family": "Pneumoviridae / Paramyxo / Adeno / Picorna", "acid": "ARN / ADN", "env": "Variable", "trans_cat": "Respiratoire", "vaccin_cat": "Non", "structure": "VRS, Parainfluenza, Rhinovirus (ARN) ; Adénovirus (ADN, nu).", "reservoir": "Homme. Transmission respiratoire.", "tropisme": "Épithélium respiratoire (voies hautes et basses). VRS : formation de syncytium en culture cellulaire.", "pathologies": "Rhume commun (>200 virus : rhinovirus, coronavirus, adénovirus), bronchiolite du nourrisson (VRS), pneumonie atypique primaire.", "diagnostic": "Direct : RT-PCR multiplex (FilmArray Respiratory Panel 2 : 21 pathogènes en 45 min), TDR Combo (VRS), culture cellulaire (syncytium pour VRS). Indirect : sérologie ELISA, IF, RFC.", "traitement": "Symptomatique (rhume spontanément résolutif).", "prevention": "Hygiène respiratoire."}, {"id": "v4", "name": "Virus de l'Hépatite A (VHA)", "family": "Picornaviridae", "acid": "ARN", "env": "Nu", "trans_cat": "Digestive", "vaccin_cat": "Oui", "structure": "Virus à ARN, nu.", "reservoir": "Homme. Transmission digestive (fécale-orale).", "tropisme": "Hépatotropisme dominant. Virions excrétés dans les selles des semaines avant le début clinique.", "pathologies": "Hépatite aiguë d'apparition brutale. Jamais de chronicité.", "diagnostic": "Indirect (routine) : IgM anti-VHA par ELISA (infection aiguë/récente) ; IgG anti-VHA (immunité résiduelle ou vaccination). Direct (recherche, non routine) : RT-PCR sang/selles, ME selles, Ag selles.", "traitement": "Symptomatique (évolution aiguë résolutive).", "prevention": "Vaccination anti-VHA (induit IgG anti-VHA), hygiène alimentaire/hydrique."}, {"id": "v5", "name": "Virus de l'Hépatite E (VHE)", "family": "Hepeviridae", "acid": "ARN", "env": "Nu", "trans_cat": "Digestive", "vaccin_cat": "Non", "structure": "Virus à ARN, nu.", "reservoir": "Homme / zoonose. Transmission digestive.", "tropisme": "Hépatotropisme dominant.", "pathologies": "Hépatite aiguë brutale. Pas de chronicité SAUF chez les patients immunodéprimés.", "diagnostic": "Indirect (routine) : IgM anti-VHE par ELISA (ou dynamique significative IgG). Direct (non routine) : RT-PCR sang/selles, IME, Ag tissu hépatique.", "traitement": "Non détaillé dans les TP.", "prevention": "Hygiène hydrique et alimentaire."}, {"id": "v6", "name": "Virus de l'Hépatite B (VHB)", "family": "Hepadnaviridae", "acid": "ADN", "env": "Enveloppé", "trans_cat": "Parentérale / Sexuelle", "vaccin_cat": "Oui", "structure": "ADN partiel double brin + ADN polymérase (transcriptase inverse). Enveloppé (AgHBs), nucléocapside (AgHBc, indétectable dans le sérum), protéine de réplication sécrétée (AgHBe).", "reservoir": "Homme. Transmission parentérale (sang, aiguilles), sexuelle, materno-fœtale.", "tropisme": "Hépatocytes. Début insidieux, risque de chronicité (~10 % selon fiche annale).", "pathologies": "Hépatite B aiguë, hépatite B chronique (AgHBs > 6 mois, ALAT élevées), porteur inactif (AgHBs+, AgHBe-, anti-HBe+, ALAT normales, virémie basse).", "diagnostic": "Direct : ELISA AgHBs et AgHBe (jamais AgHBc) ; qPCR ADN VHB (charge virale). Indirect : ELISA Ac anti-HBc IgM (aigu), anti-HBc IgG (vie entière), anti-HBe (bon pronostic), anti-HBs (guérison ou vaccin seul).", "traitement": "Antiviraux (ex. Ténofovir mentionné dans les fiches d'annales), suivi par qPCR ADN VHB.", "prevention": "Vaccin recombinant (seul marqueur = Ac anti-HBs), dépistage des donneurs de sang."}, {"id": "v7", "name": "Virus de l'Hépatite D (VHD)", "family": "Virus satellite (Delta)", "acid": "ARN", "env": "Enveloppé", "trans_cat": "Parentérale / Sexuelle", "vaccin_cat": "Oui (via VHB)", "structure": "ARN monocaténaire circulaire, antigène delta (AgHD), enveloppe externe empruntée au VHB (AgHBs). 8 génotypes.", "reservoir": "Homme porteur de l'AgHBs. Transmission parentérale/sexuelle.", "tropisme": "Virus défectif satellite nécessitant obligatoirement le VHB (AgHBs) pour l'assemblage et l'infection des hépatocytes.", "pathologies": "Co-infection aiguë VHB+VHD (Anti-HBc IgM+) ou Surinfection sur VHB chronique (Anti-HBc IgM-).", "diagnostic": "Chez tout porteur d'AgHBs. Direct : RT-PCR ARN VHD, Ag Delta (fugace 1-2 sem, peu sensible). Indirect : ELISA IgM / Ac totaux anti-VHD. Distinction co-infection vs surinfection via Anti-HBc IgM.", "traitement": "Non détaillé dans les TP.", "prevention": "Vaccination contre le VHB."}, {"id": "v8", "name": "Virus de l'Hépatite C (VHC)", "family": "Flaviviridae", "acid": "ARN", "env": "Enveloppé", "trans_cat": "Parentérale / Sexuelle", "vaccin_cat": "Non", "structure": "ARN simple brin (+), capside (protéine Core), enveloppe avec glycoprotéines E1/E2 capturant LDL/VLDL (échappement immunitaire).", "reservoir": "Homme. Transmission parentérale (transfusions, piqûres, injections), sexuelle, materno-fœtale.", "tropisme": "Hépatocytes. Échappement immunitaire via LDL/VLDL.", "pathologies": "Hépatite aiguë (90 % asymptomatique ; 20 % guérison, 80 % chronicité) → hépatite chronique (>95 %) → cirrhose (10-20 %) → carcinome hépatocellulaire (3-5 %/an).", "diagnostic": "Indirect (dépistage adulte >18 ans) : ELISA Ac anti-VHC (Se 97 % à 4-8 sem ; RIBA en ancienne confirmation). Direct : qRT-PCR ARN VHC (confirme diagnostic, virémie, certifie guérison ; génotypage non nécessaire). Alternative : Ag Core.", "traitement": "Traitements antiviraux pangénotypiques (guérison certifiée par RT-PCR négative).", "prevention": "Dépistage des donneurs de sang, précautions sang/aiguilles."}, {"id": "v9", "name": "Papillomavirus humain (HPV)", "family": "Papillomaviridae", "acid": "ADN", "env": "Nu", "trans_cat": "Sexuelle", "vaccin_cat": "Oui", "structure": "Virus à ADN (>200 types ; 40 infectent le col utérin ; 12 types cancérogènes dont 16 et 18).", "reservoir": "Homme (>80 % des personnes exposées). Transmission sexuelle.", "tropisme": "Épithélium cervical, vulve, vagin, anus, pénis, sphère ORL (tête et cou). Présence de koïlocytes en cytologie.", "pathologies": "Lésions précancéreuses (CIN2+), cancer du col de l'utérus, cancers vulvaire, vaginal, anal, pénien, ORL.", "diagnostic": "Dépistage femmes 25-65 ans : PCR ADN HPV haut risque + génotypage (37 génotypes) tous les 3 ans (25-29 ans) ou 5 ans (>30 ans). Si positif → triage cytologique (cytologie liquide Se 65-75 % vs Pap conventionnel 55-60 %) → si anormale : colposcopie ; si normale : retest à 12 mois.", "traitement": "Prise en charge des lésions précancéreuses/cancéreuses (colposcopie).", "prevention": "Vaccination anti-HPV (9 types dont 16 et 18) recommandée pour femmes ET hommes."}, {"id": "v10", "name": "VIH-1 et VIH-2", "family": "Retroviridae (Lentivirus)", "acid": "ARN", "env": "Enveloppé", "trans_cat": "Parentérale / Sexuelle", "vaccin_cat": "Non", "structure": "Diploïde : 2 ARN simple brin (+). Capside conique (p24), matrice (p17), enveloppe (gp120 ligand, gp41 fusion). Enzymes : transcriptase inverse, intégrase, protéase.", "reservoir": "Homme (VIH-1 mondial ; VIH-2 Afrique de l'Ouest/Asie Sud, plus lent). Transmission : sexuelle (dominante), mère-fœtus (30 % in utero, 60 % périnatale, 10 % lait), sang, aiguilles.", "tropisme": "Lymphocytes T CD4+ (réplication via ADN proviral → destruction progressive des T CD4+).", "pathologies": "Primo-infection (J10 ARN+, J15 p24+, J20 Ac+) → phase asymptomatique → SIDA (T CD4+ < 200/mm³, réapparition Ag p24, baisse Ac anti-VIH, disparition Ac anti-p24, infections opportunistes).", "diagnostic": "Dépistage : ELISA combiné Ac anti-VIH + Ag p24 (référence, fenêtre 6 sem). Confirmation : Western Blot (env gp160/120/41 + gag p24 / pol p51) + 2e prélèvement. Virémie : qRT-PCR (seuil 20-50 copies/mL, fenêtre 8-10 j). Nouveau-né (<18-24 mois) : RT-PCR obligatoire (Ac maternels).", "traitement": "Antirétroviraux (suivi par virémie indétectable en 3-6 mois, T CD4+ par cytométrie en flux, Ag p24).", "prevention": "Prophylaxie ARV materno-fœtale, dépistage donneurs de sang (ARN viral), prévention IST/aiguilles."}, {"id": "v11", "name": "Herpes Simplex 1 & 2 (HSV-1 / HSV-2)", "family": "Herpesviridae", "acid": "ADN", "env": "Enveloppé", "trans_cat": "Contact / Sexuelle", "vaccin_cat": "Non", "structure": "ADN double brin (dsDNA), capside, tégument, enveloppe avec glycoprotéines.", "reservoir": "Homme (répartition mondiale). Contact direct muqueux / sexuel.", "tropisme": "Muqueuses buccales (HSV-1) ou génitales (HSV-2), latence neuronale avec réactivations. Inclusions intranucléaires en culture.", "pathologies": "Souvent asymptomatique ; herpès labial (HSV-1), herpès génital (HSV-2) avec vésicules/ulcérations ; encéphalite et ulcérations majeures chez l'immunodéprimé.", "diagnostic": "Routine = clinique. Méningites/encéphalites : PCR ADN dans le LCR. Culture possible sur membrane chorioallantoïde / cavité vitelline d'œuf embryonné.", "traitement": "Non détaillé dans les TP.", "prevention": "Précautions contact / rapports protégés."}, {"id": "v12", "name": "Virus Varicelle-Zona (VZV / HHV-3)", "family": "Herpesviridae", "acid": "ADN", "env": "Enveloppé", "trans_cat": "Respiratoire / Contact", "vaccin_cat": "Oui", "structure": "ADN double brin (dsDNA), capside, tégument, enveloppe.", "reservoir": "Homme (répartition mondiale).", "tropisme": "Peau, ganglions sensitifs (latence puis réactivation le long d'un dermatome).", "pathologies": "Primo-infection : Varicelle (éruption vésiculeuse prurigineuse généralisée). Réactivation : Zona (lésions douloureuses localisées à un dermatome).", "diagnostic": "Diagnostic de routine = clinique. Atteinte SNC (méningite/encéphalite) : PCR ADN dans le LCR.", "traitement": "Non détaillé dans les TP.", "prevention": "Vaccination (non détaillée dans les TP)."}, {"id": "v13", "name": "Virus d'Epstein-Barr (VEB / HHV-4)", "family": "Herpesviridae", "acid": "ADN", "env": "Enveloppé", "trans_cat": "Salivaire", "vaccin_cat": "Non", "structure": "ADN double brin (dsDNA), enveloppé.", "reservoir": "Homme (salive).", "tropisme": "Lymphocytes B / tissu lymphoïde (induit syndrome mononucléosique : >50 % mononucléées, >10 % lymphocytes activés basophiles).", "pathologies": "Mononucléose infectieuse (MNI), lymphome, hépatite secondaire.", "diagnostic": "Hémogramme (syndrome mononucléosique). Direct : PCR/qPCR (salive, sang, gorge). Indirect : Ac hétérophiles (Paul-Bunnell-Davidsohn, adulte) ; Ac spécifiques IFI/ELISA : Primo-infection = IgM anti-VCA+ (± IgG VCA+, EBNA-) ; Infection ancienne = IgM VCA-, IgG VCA+, IgG EBNA+.", "traitement": "Non détaillé dans les TP.", "prevention": "Hygiène."}, {"id": "v14", "name": "Cytomégalovirus (CMV / HHV-5)", "family": "Herpesviridae", "acid": "ADN", "env": "Enveloppé", "trans_cat": "Contact / Mère-fœtus / Sang", "vaccin_cat": "Non", "structure": "ADN double brin (dsDNA), enveloppé.", "reservoir": "Homme (urines, sang, sécrétions, organes).", "tropisme": "Large tropisme ; inclusions intranucléaires en « œil de chouette » en culture cellulaire (10-21 j).", "pathologies": "Syndrome mononucléosique ; chez l'immunodéprimé : rétinite, colite, pneumonie ; infection fœtale ; hépatite secondaire.", "diagnostic": "Direct (urines, sang, LBA, liquide amniotique) : PCR ADN, antigénémie IF (protéine pp65 dans noyau des PMN), culture (œil de chouette, non routine). Indirect : IgG (statut + avidité IgG pour dater) et IgM (aiguë/réactivation).", "traitement": "Suivi par antigénémie pp65 / PCR sous traitement.", "prevention": "Dépistage des donneurs d'organes et de sang."}, {"id": "v15", "name": "Virus de la Rougeole (Morbillivirus)", "family": "Paramyxoviridae", "acid": "ARN", "env": "Enveloppé", "trans_cat": "Respiratoire", "vaccin_cat": "Oui", "structure": "Virus à ARN, enveloppé. Genre Morbillivirus.", "reservoir": "Homme. Transmission par gouttelettes de Flügge et sécrétions conjonctivales.", "tropisme": "Épithélium respiratoire et tissu lymphoïde. Formation de syncytium en culture cellulaire.", "pathologies": "Rougeole (éruption) ; complication tardive : PESS (Panencéphalite Sclérosante Subaiguë).", "diagnostic": "Direct (J1-J3 post-éruption : nasopharynx, urines) : RT-PCR, IFD (Ag viraux). Indirect : IgM spécifiques ELISA (meilleure Se J4-J28), IgG sur 2 sérums. PESS confirmée par Ac anti-rougeole dans le LCR.", "traitement": "Non détaillé dans les TP.", "prevention": "Vaccination anti-rougeole."}, {"id": "v16", "name": "Virus de la Rubéole (Rubivirus)", "family": "Togaviridae", "acid": "ARN", "env": "Enveloppé", "trans_cat": "Respiratoire / Mère-fœtus", "vaccin_cat": "Oui", "structure": "ARN monocaténaire (+), nucléocapside icosaédrique, enveloppé.", "reservoir": "Homme. Voie respiratoire et transplacentaire.", "tropisme": "Voies respiratoires supérieures et ganglions (virémie persistante) ; passage transplacentaire.", "pathologies": "Rubéole bénigne ; Rubéole congénitale (femme enceinte).", "diagnostic": "Direct : PCR (exsudats, urine). Indirect : IgM (apparaissent J14-J18 = éruption, disparaissent après 2 mois), IgG sur 2 sérums à 10 j. Femme enceinte : IgM + indice d'avidité des IgG. Rubéole congénitale : IgM dès naissance, persistance IgG > 6 mois, RT-PCR urinaire.", "traitement": "Non détaillé dans les TP.", "prevention": "Vaccination anti-rubéole."}, {"id": "v17", "name": "Entérovirus (Poliovirus 1-3, Coxsackie A/B, Échovirus, EV 68-71)", "family": "Picornaviridae", "acid": "ARN", "env": "Nu", "trans_cat": "Digestive", "vaccin_cat": "Oui (Polio)", "structure": "Virus nus, capside icosaédrique (VP1 à VP4), ARN simple brin (+). 4 groupes génétiques A, B, C, D.", "reservoir": "Homme. Transmission gastro-intestinale (excrétion fécale jusqu'à 3-4 mois pour polio).", "tropisme": "Porte d'entrée digestive → dissémination hématogène → SNC, méninges, myocarde, peau et muqueuses.", "pathologies": "Polio (90-95 % asympto, 4-8 % fébrile, 1-2 % nerveuse/PAF ≥J15). Méningite aiguë, syndrome pieds-mains-bouche, myocardite/péricardite, conjonctivite hémorragique, infection néonatale.", "diagnostic": "Direct (selles, gorge, vésicules ; LCR pour méningite mais PAS pour polio) : RT-PCR = référence (typage VP1) ; culture cellulaire (ECP : grande inclusion cytoplasmique éosinophile aplatissant le noyau ; neutralisation et Ac monoclonaux sauvage/vaccinal). Indirect : Ac anti-polio sur 2 sérums par neutralisation (épidémio ; inutile pour non-polio).", "traitement": "Symptomatique.", "prevention": "Vaccination antipoliomyélitique (sérotypes 2 et 3 éradiqués, surveillance type 1, déclaration obligatoire)."}, {"id": "v18", "name": "Virus de la Rage (Lyssavirus)", "family": "Rhabdoviridae", "acid": "ARN", "env": "Enveloppé", "trans_cat": "Morsure animale", "vaccin_cat": "Oui", "structure": "ARN simple brin (-), enveloppe (glycoprotéine G), capside tubulaire en forme de balle ou de coquille.", "reservoir": "Animaux mordeurs (mammifères). Inoculation par morsure.", "tropisme": "Muscle → SNP → fibres ascendantes → ganglions dorsaux → moelle épinière → tronc cérébral/cervelet → descente vers yeux, glandes salivaires, peau.", "pathologies": "Encéphalomyélite rabique d'évolution rapide et mortelle.", "diagnostic": "Direct (patient : écouvillon conjonctival/nasal, biopsie cutanée, salive, LCR, urines, cerveau post-mortem) : RT-PCR, IF (Ag), IP (corps de Babeş-Negri intracytoplasmiques). Animal symptomatique : abattage + cerveau (corps de Babeş-Negri dans corne d'Ammon, IF/IP, RT-PCR). Animal sain : surveillance vétérinaire 3 semaines. Sérologie : inutile au diagnostic (contrôle vaccinal uniquement).", "traitement": "Prise en charge post-exposition précoce.", "prevention": "Vaccination antirabique (efficacité contrôlée par sérologie), surveillance vétérinaire."}], "parasito": [{"id": "p1", "name": "Giardia intestinalis (lamblia / duodenalis)", "class_cat": "Protozoaire", "classification": "Protozoaire flagellé", "hotes": "Hôte définitif et réservoir principal : Homme (eaux/lacs contaminés).", "contamination": "Voie digestive (fécale-orale). Forme infestante : Kyste (résistant au milieu extérieur).", "cycle": "Ingestion de kystes → transformation en trophozoïtes dans le duodénum (multiplication) → élimination de kystes (selles formées) et parfois trophozoïtes (selles diarrhéiques).", "clinique": "Asymptomatique ~90 % ; syndrome diarrhéique aigu ~10 % (localisation duodénale).", "diagnostic": "Coproparasitologie (état frais sérum phy / Lugol ; min. 2 examens à 7 j d'intervalle) : kystes ovoïdes 8-14×8-10 µm (double contour, 4 noyaux, flagelles en S) ou trophozoïtes piriformes 9-21×5-12 µm (disque adhésif, 4 paires de flagelles, 2 noyaux). Liquide duodénal (Giemsa). Ag selles (ELISA, IFD, TDR), PCR.", "traitement": "Antiparasitaire (non détaillé dans les TP).", "prophylaxie": "Hygiène fécale-orale et de l'eau."}, {"id": "p2", "name": "Trichomonas vaginalis", "class_cat": "Protozoaire", "classification": "Protozoaire flagellé", "hotes": "Strictement humain (homme asymptomatique à 90 % = réservoir méconnu).", "contamination": "Transmission sexuelle prédominante (ou mère-enfant à l'accouchement naturel). Forme infestante : Trophozoïte UNIQUEMENT (pas de kyste, fragile).", "cycle": "Cycle direct sans kyste, multiplication des trophozoïtes dans les voies uro-génitales.", "clinique": "Femme : vaginite (prurit, inflammation ; 20 % inapparente). Homme : urétrite (90 % asymptomatique).", "diagnostic": "Prélèvement : femme (cul-de-sac vaginal postérieur, J4-5 postmenstruels, 48 h sans toilette/rapport) ; homme (exsudat urétral matinal avant miction ou après massage prostatique). Microscopie : état frais sérum phy (mobilité active) + Giemsa (10-20 µm, 4 flagelles antérieurs + 1 postérieur/membrane ondulante, axostyle rouge carmin). Culture milieu liquide ; PCR très sensible.", "traitement": "Traitement des partenaires (non détaillé dans les TP).", "prophylaxie": "Prévention des IST, dépistage/traitement des partenaires."}, {"id": "p3", "name": "Cryptosporidium spp. (C. parvum, C. hominis)", "class_cat": "Protozoaire", "classification": "Protozoaire sporozoaire (opportuniste intracellulaire)", "hotes": "Homme (C. hominis : interhumain) et animaux (C. parvum : zoonose).", "contamination": "Eau contaminée (oocystes résistants au chlore et à l'environnement). Forme infestante : Oocyste.", "cycle": "Ingestion d'oocystes → trophozoïtes (2-5 µm) intracellulaires dans la bordure en brosse des cellules épithéliales intestinales → élimination d'oocystes dans les selles.", "clinique": "Diarrhée opportuniste sévère chez les immunodéprimés.", "diagnostic": "Frottis de selles coloré au Ziehl-Neelsen modifié : oocystes ronds 4-5 µm rouges, paroi épaisse, 4 sporozoïtes, granules brun foncé en périphérie, centre incolore. Immunofluorescence, ELISA Ag selles, PCR.", "traitement": "Non détaillé dans les TP.", "prophylaxie": "Filtration/ébullition de l'eau (résistant au chlore), hygiène chez l'immunodéprimé."}, {"id": "p4", "name": "Plasmodium spp.", "class_cat": "Protozoaire", "classification": "Protozoaire sanguin (TP 02)", "hotes": "Homme / vecteur moustique (mentionné dans TP 02 pour diagnostic sanguin).", "contamination": "Voie sanguine/vectorielle.", "cycle": "Parasite des globules rouges.", "clinique": "Paludisme (modifications des globules rouges).", "diagnostic": "Examen parasitologique du sang : frottis sanguin coloré au May-Grünwald-Giemsa (identification de l'espèce et modifications des GR) + goutte épaisse (concentration, diagnostic d'espèce difficile car parasites rétractés).", "traitement": "Non détaillé dans les TP.", "prophylaxie": "Non détaillée dans les TP."}, {"id": "p5", "name": "Taenia saginata", "class_cat": "Helminthe - Cestode", "classification": "Helminthe — Cestode intestinal", "hotes": "Hôte définitif : Homme. Hôte intermédiaire : Bœuf.", "contamination": "Ingestion de viande de bœuf crue ou mal cuite contenant des cysticerques (larves).", "cycle": "Ingestion cysticerque → adulte ~10 m dans l'intestin humain → détachement de proglottis gravides dans les selles ou plis anaux → libération d'œufs.", "clinique": "Téniase intestinale.", "diagnostic": "Selles et empreinte anale. Œufs (30-40 µm, coquille radiale brune, embryon hexacanthe à 6 crochets) INDIFFÉRENCIABLES de T. solium (concentration par flottation / Kato-Miura). Espèce identifiée sur proglottis mature (carmin/encre de Chine) : 15-30 ramifications utérines dichotomiques (scolex 4 ventouses SANS crochets). WB (Se 98 %, Sp 100 %), ELISA Ag selles, PCR.", "traitement": "Contrôle d'efficacité par ELISA Ag selles.", "prophylaxie": "Cuisson suffisante de la viande de bœuf."}, {"id": "p6", "name": "Taenia solium (Téniase & Cysticercose)", "class_cat": "Helminthe - Cestode", "classification": "Helminthe — Cestode intestinal et tissulaire (Cysticercus cellulosae)", "hotes": "Téniase : HD = Homme, HI = Porc. Cysticercose : Homme = HI accidentel.", "contamination": "Téniase : ingestion de viande de porc mal cuite (cysticerques). Cysticercose : ingestion d'ŒUFS de T. solium (eau/légumes) ou auto-infection périanale.", "cycle": "Téniase : adulte 3-4 m (scolex 4 ventouses + rostre 2 couronnes de crochets ; 7-12 ramifications arborescentes). Cysticercose : larves dans les tissus (cerveau, œil, poumon, muscle).", "clinique": "Téniase intestinale ; Cysticercose tissulaire (neurocysticercose, oculaire, pulmonaire, musculaire).", "diagnostic": "Téniase : proglottis (7-12 ramifications), œufs indifférenciables, ELISA Ag selles, PCR. Cysticercose : Imagerie (TDM, IRM, écho : cysticerques calcifiés), Western Blot (confirme 90 % neurocysticercoses), Ag sérum/LCR, PCR, biopsie (vésicule ~1 cm avec scolex opaque).", "traitement": "Suivi par Ag T. solium (sérum/LCR).", "prophylaxie": "Cuisson du porc, hygiène des mains/légumes, traitement rapide de la téniase."}, {"id": "p7", "name": "Echinococcus granulosus", "class_cat": "Helminthe - Cestode", "classification": "Helminthe — Cestode tissulaire", "hotes": "Hôte définitif : Canidés (chien, renard, loup). Hôte intermédiaire : Herbivores (ovins, bovins). Homme = hôte accidentel.", "contamination": "Ingestion accidentelle d'œufs (aliments/eau contaminés par excréments de chien).", "cycle": "Ingestion d'œufs → oncosphère migre vers foie/poumons → kyste hydatique uniloculaire à croissance lente (membrane périkystique, cuticule, membrane proligère, vésicules proligères, protoscolex).", "clinique": "Hydatidose : kyste hydatique uniloculaire (surtout foie et poumons), aspect pseudo-tumoral.", "diagnostic": "Imagerie (radio, TDM, IRM, écho). Sérologie (Immunoblot = meilleure spécificité) : positive à 90 % (foie) mais jusqu'à 50 % négative (poumon) ; faux positifs possibles. BIOPSIE À L'AIGUILLE FINE CONTRE-INDIQUÉE (risque d'anaphylaxie et dissémination) !", "traitement": "Non détaillé dans les TP.", "prophylaxie": "Hygiène alimentaire, vermifugation des chiens."}, {"id": "p8", "name": "Ascaris lumbricoides", "class_cat": "Helminthe - Nématode", "classification": "Helminthe — Nématode intestinal (ver rond)", "hotes": "Réservoir humain.", "contamination": "Ingestion d'œufs embryonnés (très résistants dans le sol/eaux usées).", "cycle": "Ingestion d'œufs → migration larvaire pulmonaire → adultes intestinaux (15-40 cm, jaune-rose ; femelle rectiligne pond 200 000 œufs/j, mâle plus court à queue tordue).", "clinique": "Phase de migration pulmonaire (éosinophiles dans crachats) + phase intestinale (élimination vers par selles/bouche/nez).", "diagnostic": "Coproparasitologie (état frais, sédimentation, Kato-Miura) : œufs 60×45 µm bruns mamelonnés (fertilisé, décortiqué, ou non fécondé 90 µm allongé). Phase pulmonaire : larves et éosinophiles dans crachats/aspirat gastrique. Macroscopie : vers adultes.", "traitement": "Non détaillé dans les TP.", "prophylaxie": "Hygiène fécale-orale et lavage des légumes."}, {"id": "p9", "name": "Enterobius vermicularis (Oxyure)", "class_cat": "Helminthe - Nématode", "classification": "Helminthe — Nématode intestinal (ver rond)", "hotes": "Réservoir humain (fréquent chez l'enfant).", "contamination": "Ingestion d'œufs embryonnés (contagieux en quelques heures après ponte périanale).", "cycle": "Ingestion d'œufs → larve muqueuse intestinale → adultes blancs dans côlon/iléon (mâle 2-5 mm queue recourbée ; femelle 8-13 mm queue pointue) → ponte nocturne jusqu'à 20 000 œufs en région périanale.", "clinique": "Entérobiose / Oxyurose (prurit anal).", "diagnostic": "Empreinte anale (Scotch test / méthode Hall-Graham) le matin au réveil = MÉTHODE D'ÉLECTION. Œufs 50×30 µm légèrement asymétriques (aplatis d'un côté), incolores, paroi fine, embryonnés. Coproparasitologie ; vers adultes blancs dans selles.", "traitement": "Non détaillé dans les TP.", "prophylaxie": "Hygiène des mains, ongles courts, lavage du linge."}, {"id": "p10", "name": "Trichuris trichiura", "class_cat": "Helminthe - Nématode", "classification": "Helminthe — Nématode intestinal", "hotes": "Homme.", "contamination": "Ingestion d'œufs embryonnés (sol contaminé ; œuf excrété non embryonné, devient infectant en 1 mois).", "cycle": "Ingestion œufs embryonnés → adultes (3-5 cm, forme de fouet) dans le côlon (cæcum) → excrétion d'œufs non embryonnés dans les selles.", "clinique": "Trichiurose / Trichocéphalose (prolapsus rectal possible).", "diagnostic": "Coproparasitologie (Kato-Miura) : œufs 50 µm en forme typique de CITRON/TONNEAU, paroi épaisse jaune-brun, bouchons hyalins aux 2 pôles. Proctoscopie : vers adultes sur muqueuse rectale.", "traitement": "Non détaillé dans les TP.", "prophylaxie": "Hygiène des mains et aliments."}, {"id": "p11", "name": "Candida spp. (C. albicans, C. krusei, C. tropicalis, C. glabrata)", "class_cat": "Champignon", "classification": "Champignon — Levure", "hotes": "Homme (flore commensale / opportuniste).", "contamination": "Endogène / opportuniste.", "cycle": "Levures bourgeonnantes (3-5 µm) formant des pseudo-filaments (SAUF C. glabrata) et vrais tubes germinatifs (C. albicans, C. dubliniensis).", "clinique": "Infections cutanées, ongles, vaginites, infections urinaires, sepsis chez immunodéprimés.", "diagnostic": "Transport <1 h. Microscopie : état frais, KOH 20 % (squames/ongles), Gram (blastospores Gram+). Sabouraud (24-48 h, colonies S blanches crémeuses). Chromogène : C. albicans (bleu-vert), C. krusei (rose), C. tropicalis (bleu). Test de blastèse/germ-tube (+ pour C. albicans/dubliniensis). Uréase NÉGATIF, Zimogramme/Auxanogramme, MALDI-TOF, Ag, ELISA, antifongigramme.", "traitement": "Antifongigramme EUCAST : Amphotéricine B, Fluconazole, Voriconazole, Micafungine.", "prophylaxie": "Hygiène, maîtrise des facteurs favorisants."}, {"id": "p12", "name": "Cryptococcus neoformans", "class_cat": "Champignon", "classification": "Champignon — Levure encapsulée", "hotes": "Opportuniste (infection fongique la plus fréquente chez les patients VIH).", "contamination": "Inhalation (atteinte pulmonaire puis méningée).", "cycle": "Levures sphériques bourgeonnées (2-20 µm), capsule épaisse, JAMAIS de filaments/pseudo-filaments.", "clinique": "Infections pulmonaires et méningites chez les immunodéprimés (VIH, greffés).", "diagnostic": "LCR, LBA, urine, pus, biopsie. Microscopie : encre d'Inde/Chine (halo clair = capsule épaisse), Gram. Sabouraud à 37 °C (3-5 j) : colonies rondes muqueuses beiges. Biochimie : Uréase POSITIF, Phénol-oxydase POSITIF. Ag LCR/sérum (latex, ELISA), PCR multiplex LCR.", "traitement": "Antifongigramme : Amphotéricine B, Fluconazole, Itraconazole.", "prophylaxie": "Prise en charge du VIH."}, {"id": "p13", "name": "Aspergillus spp. (A. fumigatus, A. niger, A. flavus...)", "class_cat": "Champignon", "classification": "Champignon — Filamenteux (moisissure)", "hotes": "Environnement / opportuniste.", "contamination": "Inhalation de conidies / contamination locale.", "cycle": "Hyphes réguliers, septés, ramifiés dichotomiquement à angle aigu (45°), 3-12 µm. Têtes aspergillaires (conidiophore, vésicule, phialide, conidie) en superficiel.", "clinique": "Aspergillose invasive (cerveau, cœur, reins, tube digestif, foie, rate) ; atteintes superficielles (sinus, peau, oreille, œil).", "diagnostic": "Transport immédiat. Microscopie (calcofluor, Giemsa) : hyphes septés à 45° (conidies en prélèvement profond = contamination !). Sabouraud + antibiotiques (2-3 j ; 37 °C profond / 30 °C superficiel) : A. fumigatus = bleu verdâtre foncé. Ag Aspergillus (ELISA/TDR), PCR/qPCR.", "traitement": "Antifongigramme : Amphotéricine B, Voriconazole, Posaconazole, Isavuconazole.", "prophylaxie": "Filtration HEPA pour patients immunodéprimés."}, {"id": "p14", "name": "Pneumocystis spp. (P. carinii / P. jirovecii)", "class_cat": "Champignon", "classification": "Champignon atypique opportuniste", "hotes": "Homme (immunodéprimés : SIDA, leucémie, immunosuppresseurs).", "contamination": "Voie respiratoire.", "cycle": "Trophozoïtes pléomorphes (1-5 µm, 1 noyau) et Kystes ronds (5-8 µm, jusqu'à 8 corps intrakystiques).", "clinique": "Pneumonie interstitielle chez SIDA, leucémie, immunosuppresseurs.", "diagnostic": "LBA (référence), crachat, biopsie. Microscopie : Giemsa (trophozoïtes en plages, paroi kyste claire), Gomori (kystes brun-noir = chitine), Calcofluor, bleu d'orthotoluidine (paroi violet foncé). NON cultivable en routine. Test bêta-D-glucane (référence fongique invasive), PCR.", "traitement": "Traitement de choix : Triméthoprime-Sulfaméthoxazole.", "prophylaxie": "Prophylaxie chez l'immunodéprimé sévère."}]};
+
+// ==================== SCHEMA DES CARACTÉRISTIQUES ====================
+const SCHEMA = {
+  bacterio: [
+    { key: "family", label: "Famille", prompt: "À quelle famille appartient cette bactérie ?", cat: "struct" },
+    { key: "gram", label: "Gram / Coloration", prompt: "Quel est son type de Gram / coloration ?", cat: "struct", fixedPool: ["Gram +", "Gram -", "BAAR", "Intracellulaire strict", "Sans paroi"] },
+    { key: "morpho", label: "Morphologie", prompt: "Quelle est sa morphologie principale ?", cat: "struct" },
+    { key: "gram_morpho", label: "Aspect microscopique", prompt: "Quel aspect microscopique correspond à cette bactérie ?", cat: "struct" },
+    { key: "culture", label: "Métabolisme & Culture", prompt: "Quelles sont ses caractéristiques de culture / milieux clés ?", cat: "trans" },
+    { key: "reservoir", label: "Réservoir & Transmission", prompt: "Quel est son réservoir / mode de transmission ?", cat: "trans" },
+    { key: "virulence", label: "Virulence & Toxines", prompt: "Quel facteur de virulence ou toxine la caractérise ?", cat: "clin" },
+    { key: "pathologies", label: "Pathologies principales", prompt: "Quelles pathologies principales provoque-t-elle ?", cat: "clin" },
+    { key: "diagnostic", label: "Diagnostic de laboratoire", prompt: "Quelles sont les méthodes clés de son diagnostic ?", cat: "diag" },
+    { key: "traitement", label: "Traitement", prompt: "Quelle est la conduite thérapeutique mentionnée dans le cours ?", cat: "ttt" },
+    { key: "prevention", label: "Prévention / Vaccin", prompt: "Quelle mesure de prévention / vaccination s'applique ?", cat: "ttt" }
+  ],
+  viro: [
+    { key: "family", label: "Famille", prompt: "À quelle famille appartient ce virus ?", cat: "struct" },
+    { key: "acid", label: "Génome (ADN / ARN)", prompt: "Quel est son type d'acide nucléique (génome) ?", cat: "struct", fixedPool: ["ADN", "ARN"] },
+    { key: "env", label: "Enveloppe (Enveloppé / Nu)", prompt: "Ce virus est-il enveloppé ou nu ?", cat: "struct", fixedPool: ["Enveloppé", "Nu"] },
+    { key: "structure", label: "Structure détaillée", prompt: "Quelle description structurale correspond à ce virus ?", cat: "struct" },
+    { key: "reservoir", label: "Réservoir & Transmission", prompt: "Quel est son réservoir et mode de transmission ?", cat: "trans" },
+    { key: "tropisme", label: "Tropisme & Physiopathologie", prompt: "Quel est son tropisme / mécanisme physiopathologique ?", cat: "clin" },
+    { key: "pathologies", label: "Pathologies principales", prompt: "Quelles pathologies (aiguës/chroniques) provoque-t-il ?", cat: "clin" },
+    { key: "diagnostic", label: "Diagnostic virologique", prompt: "Quelles sont les méthodes clés de son diagnostic ?", cat: "diag" },
+    { key: "traitement", label: "Traitement antiviral", prompt: "Quelle est la prise en charge thérapeutique indiquée ?", cat: "ttt" },
+    { key: "vaccin_cat", label: "Vaccin disponible ?", prompt: "Existe-t-il un vaccin mentionné dans le cours pour ce virus ?", cat: "ttt", fixedPool: ["Oui", "Non"] },
+    { key: "prevention", label: "Prévention / Vaccin", prompt: "Quelle est la prévention / vaccination associée ?", cat: "ttt" }
+  ],
+  parasito: [
+    { key: "class_cat", label: "Grande classification", prompt: "À quelle grande catégorie appartient cet agent ?", cat: "struct", fixedPool: ["Protozoaire", "Helminthe - Cestode", "Helminthe - Nématode", "Champignon"] },
+    { key: "classification", label: "Classification précise", prompt: "Quelle est sa classification précise ?", cat: "struct" },
+    { key: "hotes", label: "Hôtes / Réservoir", prompt: "Quels sont ses hôtes (définitif / intermédiaire / réservoir) ?", cat: "trans" },
+    { key: "contamination", label: "Contamination & Forme infestante", prompt: "Quel est son mode de contamination et sa forme infestante ?", cat: "trans" },
+    { key: "cycle", label: "Cycle biologique", prompt: "Quel cycle biologique lui correspond ?", cat: "trans" },
+    { key: "clinique", label: "Clinique & Organes cibles", prompt: "Quelle clinique / organes cibles caractérisent cette infection ?", cat: "clin" },
+    { key: "diagnostic", label: "Diagnostic de laboratoire", prompt: "Quelles méthodes de diagnostic permettent de l'identifier ?", cat: "diag" },
+    { key: "traitement", label: "Traitement", prompt: "Quel traitement est indiqué dans le cours ?", cat: "ttt" },
+    { key: "prophylaxie", label: "Prophylaxie", prompt: "Quelle mesure de prophylaxie s'applique ?", cat: "ttt" }
+  ]
+};
+
+const DISC_LABELS = {
+  bacterio: { name: "Bactériologie", badge: "badge-bact", icon: "🦠" },
+  viro: { name: "Virologie", badge: "badge-viro", icon: "🧬" },
+  parasito: { name: "Parasitologie & Myco", badge: "badge-para", icon: "🔬" }
+};
+
+function isUsableValue(val) {
+  if (!val) return false;
+  const s = String(val).trim().toLowerCase();
+  if (!s || s === "variable" || s === "arn / adn") return false;
+  if (s.startsWith("non détaillé") || s.startsWith("non applicable")) return false;
+  return true;
+}
+
+const QUESTION_BANK = [];
+["bacterio", "viro", "parasito"].forEach(disc => {
+  RAW_DATA[disc].forEach(item => {
+    SCHEMA[disc].forEach(f => {
+      let val = item[f.key];
+      if (f.key === "vaccin_cat" && val) val = val.startsWith("Oui") ? "Oui" : "Non";
+      if (!isUsableValue(val)) return;
+      QUESTION_BANK.push({
+        qid: item.id + "__" + f.key,
+        disc: disc,
+        pathoId: item.id,
+        pathoName: item.name,
+        fieldKey: f.key,
+        fieldLabel: f.label,
+        prompt: f.prompt,
+        cat: f.cat,
+        answer: String(val).trim(),
+        fixedPool: f.fixedPool || null
+      });
+    });
+  });
+});
+
+// ==================== STATE & STORAGE ====================
+const STORE_KEY = "qcm_microbio_state_v2";
+let state = {
+  theme: "light",
+  mastered: {},
+  errors: {},
+  totalAnswered: 0,
+  totalCorrect: 0,
+  bestStreak: 0
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", state.theme || "light");
+  const tBtn = document.getElementById("themeToggle");
+  if (tBtn) tBtn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateErrBadges();
+}
+
+function chooseDevice(mode) {
+  document.documentElement.setAttribute("data-device", mode);
+  updateDeviceSwitchLabel();
+  showView("home");
+}
+
+function toggleDevice() {
+  const cur = document.documentElement.getAttribute("data-device");
+  const next = cur === "mobile" ? "desktop" : "mobile";
+  document.documentElement.setAttribute("data-device", next);
+  updateDeviceSwitchLabel();
+}
+
+function updateDeviceSwitchLabel() {
+  const cur = document.documentElement.getAttribute("data-device");
+  const btn = document.getElementById("deviceSwitchBtn");
+  if (!btn) return;
+  btn.textContent = cur === "mobile" ? "💻 Ordi/Tab" : "📱 Téléphone";
+}
+
+function toggleTheme() {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙";
+  saveState();
+}
+
+function resetStats() {
+  if (!confirm("Réinitialiser toutes tes statistiques, ta maîtrise et ta liste d'erreurs ?")) return;
+  state.mastered = {};
+  state.errors = {};
+  state.totalAnswered = 0;
+  state.totalCorrect = 0;
+  state.bestStreak = 0;
+  saveState();
+  renderHome();
+  renderPathogenList();
+  renderErrorsView();
+}
+
+function updateErrBadges() {
+  const n = Object.keys(state.errors).length;
+  const dEl = document.getElementById("deskErrCount");
+  const mEl = document.getElementById("mobErrCount");
+  if (dEl) { dEl.textContent = n; dEl.style.display = n > 0 ? "inline-flex" : "none"; }
+  if (mEl) { mEl.textContent = n; mEl.style.display = n > 0 ? "inline-block" : "none"; }
+}
+
+// ==================== NAVIGATION ====================
+function showView(viewId) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-btn, .m-nav-btn").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-view") === viewId);
+  });
+  const target = document.getElementById("view-" + viewId);
+  if (target) target.classList.add("active");
+  if (viewId === "home") renderHome();
+  if (viewId === "pathogen") renderPathogenList();
+  if (viewId === "errors") renderErrorsView();
+  window.scrollTo(0, 0);
+}
+
+// ==================== HOME ====================
+function renderHome() {
+  const totalQ = QUESTION_BANK.length;
+  const masteredCount = Object.keys(state.mastered).length;
+  const errCount = Object.keys(state.errors).length;
+  const acc = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+
+  document.getElementById("homeStats").innerHTML =
+    '<div class="stat-box"><div class="stat-label">🎓 Maîtrise globale</div><div class="stat-val">' + Math.round((masteredCount / totalQ) * 100) + '%</div><div class="prog-bar"><div class="prog-fill" style="width:' + ((masteredCount / totalQ) * 100) + '%"></div></div><div style="font-size:0.78rem;color:var(--text-muted);margin-top:5px;">' + masteredCount + ' / ' + totalQ + '</div></div>' +
+    '<div class="stat-box"><div class="stat-label">✅ Précision</div><div class="stat-val" style="color:var(--success)">' + acc + '%</div><div style="font-size:0.78rem;color:var(--text-muted);">' + state.totalCorrect + ' / ' + state.totalAnswered + ' réponses</div></div>' +
+    '<div class="stat-box"><div class="stat-label">🔥 Meilleure série</div><div class="stat-val" style="color:var(--warning)">' + state.bestStreak + '</div><div style="font-size:0.78rem;color:var(--text-muted);">d\'affilée</div></div>' +
+    '<div class="stat-box"><div class="stat-label">❌ Erreurs</div><div class="stat-val" style="color:var(--danger)">' + errCount + '</div><div style="font-size:0.78rem;color:var(--text-muted);">à corriger</div></div>';
+
+  let discHtml = "";
+  ["bacterio", "viro", "parasito"].forEach(d => {
+    const qs = QUESTION_BANK.filter(q => q.disc === d);
+    const m = qs.filter(q => state.mastered[q.qid]).length;
+    const pct = qs.length ? Math.round((m / qs.length) * 100) : 0;
+    const info = DISC_LABELS[d];
+    discHtml += '<div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:700;margin-bottom:4px;"><span>' + info.icon + ' ' + info.name + ' (' + RAW_DATA[d].length + ')</span><span>' + pct + '% (' + m + '/' + qs.length + ')</span></div><div class="prog-bar"><div class="prog-fill" style="width:' + pct + '%"></div></div></div>';
+  });
+  document.getElementById("disciplineMastery").innerHTML = discHtml;
+}
+
+// ==================== MODE 1 : PAR PATHOGÈNE ====================
+function renderPathogenList() {
+  const discFilter = document.getElementById("pathoDiscFilter").value;
+  const q = (document.getElementById("pathoSearch").value || "").toLowerCase();
+  const discs = discFilter === "all" ? ["bacterio", "viro", "parasito"] : [discFilter];
+  let html = "";
+
+  discs.forEach(d => {
+    const info = DISC_LABELS[d];
+    RAW_DATA[d].forEach(item => {
+      if (q && !item.name.toLowerCase().includes(q) && !(item.family || "").toLowerCase().includes(q)) return;
+      const pQs = QUESTION_BANK.filter(x => x.pathoId === item.id);
+      const pMast = pQs.filter(x => state.mastered[x.qid]).length;
+      const pct = pQs.length ? Math.round((pMast / pQs.length) * 100) : 0;
+      html += '<button type="button" class="patho-item" onclick="startPathogenQuiz(\'' + item.id + '\')">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;"><span class="badge ' + info.badge + '">' + info.icon + ' ' + info.name + '</span><span style="font-size:0.78rem;font-weight:700;color:' + (pct === 100 ? 'var(--success)' : 'var(--text-muted)') + '">' + pct + '%</span></div>' +
+        '<div class="patho-name">' + item.name + '</div>' +
+        '<div class="patho-meta" style="width:100%;"><span>' + pQs.length + ' questions</span><span>' + pMast + '/' + pQs.length + ' maîtrisées</span></div>' +
+        '<div class="prog-bar" style="height:5px;width:100%;"><div class="prog-fill" style="width:' + pct + '%;background:' + (pct === 100 ? 'var(--success)' : 'var(--primary)') + '"></div></div>' +
+      '</button>';
+    });
+  });
+
+  document.getElementById("pathoList").innerHTML = html || '<p style="color:var(--text-muted);">Aucun pathogène trouvé.</p>';
+}
+
+// ==================== MODE 3 : MES ERREURS ====================
+function renderErrorsView() {
+  const errIds = Object.keys(state.errors);
+  const startBtn = document.getElementById("startErrBtn");
+  startBtn.disabled = errIds.length === 0;
+  startBtn.style.opacity = errIds.length === 0 ? "0.5" : "1";
+
+  if (!errIds.length) {
+    document.getElementById("errorsList").innerHTML = '<p style="color:var(--success);font-weight:700;padding:10px 0;">🎉 Aucune erreur enregistrée !</p>';
+    return;
+  }
+
+  document.getElementById("errorsList").innerHTML = errIds.map(qid => {
+    const q = QUESTION_BANK.find(x => x.qid === qid);
+    if (!q) return "";
+    const info = DISC_LABELS[q.disc];
+    return '<div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+      '<div><span class="badge ' + info.badge + '">' + info.name + '</span> <strong style="margin-left:4px;">' + q.pathoName + '</strong> — <span style="color:var(--text-muted);">' + q.fieldLabel + '</span></div>' +
+      '<span class="badge badge-err">' + state.errors[qid] + ' erreur(s)</span></div>';
+  }).join("");
+}
+
+function clearErrors() {
+  if (!confirm("Vider toute la liste des erreurs ?")) return;
+  state.errors = {};
+  saveState();
+  renderErrorsView();
+}
+
+// ==================== MOTEUR QCM ====================
+let quiz = {
+  mode: "random",
+  infinite: false,
+  pool: [],
+  queue: [],
+  index: 0,
+  score: 0,
+  streak: 0,
+  answered: false,
+  currentOptions: [],
+  correctIdx: -1,
+  lastParams: null
+};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function buildOptions(q) {
+  if (q.fixedPool) {
+    const opts = q.fixedPool.includes(q.answer) ? q.fixedPool.slice() : [q.answer].concat(q.fixedPool.slice(0, 3));
+    return shuffle(opts);
+  }
+  const candidates = [];
+  const seen = new Set([q.answer.toLowerCase()]);
+  QUESTION_BANK.forEach(other => {
+    if (other.disc === q.disc && other.fieldKey === q.fieldKey && other.pathoId !== q.pathoId) {
+      const norm = other.answer.toLowerCase();
+      if (!seen.has(norm)) { seen.add(norm); candidates.push(other.answer); }
+    }
+  });
+  return shuffle([q.answer].concat(shuffle(candidates).slice(0, 3)));
+}
+
+function startPathogenQuiz(pathoId) {
+  const shuffleOrder = document.getElementById("shufflePathoOrder").checked;
+  let qs = QUESTION_BANK.filter(q => q.pathoId === pathoId);
+  if (shuffleOrder) qs = shuffle(qs);
+  launchQuiz({ mode: "pathogen", queue: qs, pool: qs, infinite: false, lastParams: { type: "pathogen", pathoId: pathoId } });
+}
+
+function startRandomQuiz() {
+  const disc = document.getElementById("randDisc").value;
+  const cat = document.getElementById("randCat").value;
+  const count = parseInt(document.getElementById("randCount").value, 10);
+  const pool = QUESTION_BANK.filter(q => (disc === "all" || q.disc === disc) && (cat === "all" || q.cat === cat));
+  if (!pool.length) { alert("Aucune question disponible pour ces filtres."); return; }
+  const infinite = count === 0;
+  const queue = infinite ? shuffle(pool) : shuffle(pool).slice(0, Math.min(count, pool.length));
+  launchQuiz({ mode: "random", queue: queue, pool: pool, infinite: infinite, lastParams: { type: "random" } });
+}
+
+function startErrorQuiz() {
+  const errIds = Object.keys(state.errors);
+  if (!errIds.length) { alert("Aucune erreur à réviser !"); return; }
+  const qs = shuffle(errIds.map(id => QUESTION_BANK.find(q => q.qid === id)).filter(Boolean));
+  launchQuiz({ mode: "errors", queue: qs, pool: qs, infinite: false, lastParams: { type: "errors" } });
+}
+
+function restartLastMode() {
+  if (!quiz.lastParams) { showView("home"); return; }
+  if (quiz.lastParams.type === "pathogen") startPathogenQuiz(quiz.lastParams.pathoId);
+  else if (quiz.lastParams.type === "errors") startErrorQuiz();
+  else startRandomQuiz();
+}
+
+function launchQuiz(cfg) {
+  quiz.mode = cfg.mode;
+  quiz.queue = cfg.queue;
+  quiz.pool = cfg.pool;
+  quiz.infinite = cfg.infinite;
+  quiz.lastParams = cfg.lastParams;
+  quiz.index = 0;
+  quiz.score = 0;
+  quiz.streak = 0;
+  showView("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (quiz.index >= quiz.queue.length) {
+    if (quiz.infinite) { quiz.queue = quiz.queue.concat(shuffle(quiz.pool)); }
+    else { showSummary(); return; }
+  }
+  const q = quiz.queue[quiz.index];
+  quiz.answered = false;
+  quiz.currentOptions = buildOptions(q);
+  quiz.correctIdx = quiz.currentOptions.indexOf(q.answer);
+
+  const info = DISC_LABELS[q.disc];
+  document.getElementById("hudProgress").textContent = quiz.infinite ? ("Q " + (quiz.index + 1) + " (♾️)") : ("Q " + (quiz.index + 1) + " / " + quiz.queue.length);
+  document.getElementById("hudScore").textContent = "✅ " + quiz.score;
+  document.getElementById("hudStreak").textContent = "🔥 " + quiz.streak;
+  document.getElementById("quizProgFill").style.width = quiz.infinite ? "100%" : ((quiz.index / quiz.queue.length) * 100) + "%";
+
+  document.getElementById("qHeader").innerHTML =
+    '<span class="badge ' + info.badge + '">' + info.icon + ' ' + info.name + '</span>' +
+    '<span class="badge" style="background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border);">' + q.fieldLabel + '</span>' +
+    (state.errors[q.qid] ? '<span class="badge badge-err">À consolider</span>' : '');
+
+  document.getElementById("qPathogen").textContent = q.pathoName;
+  document.getElementById("qPrompt").textContent = q.prompt;
+
+  document.getElementById("qOptions").innerHTML = quiz.currentOptions.map((opt, idx) =>
+    '<button type="button" class="opt-btn" id="opt-' + idx + '" onclick="selectOption(' + idx + ')"><span class="opt-key">' + (idx + 1) + '</span><span>' + opt + '</span></button>'
+  ).join("");
+
+  const fb = document.getElementById("qFeedback");
+  fb.className = "feedback-box";
+  fb.innerHTML = "";
+  document.getElementById("nextBtn").style.display = "none";
+}
+
+function selectOption(idx) {
+  if (quiz.answered) return;
+  quiz.answered = true;
+  const q = quiz.queue[quiz.index];
+  const isCorrect = idx === quiz.correctIdx;
+
+  document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+  document.getElementById("opt-" + quiz.correctIdx).classList.add("correct");
+  if (!isCorrect) document.getElementById("opt-" + idx).classList.add("wrong");
+
+  state.totalAnswered++;
+  if (isCorrect) {
+    quiz.score++;
+    quiz.streak++;
+    state.totalCorrect++;
+    if (quiz.streak > state.bestStreak) state.bestStreak = quiz.streak;
+    state.mastered[q.qid] = true;
+    delete state.errors[q.qid];
+  } else {
+    quiz.streak = 0;
+    delete state.mastered[q.qid];
+    state.errors[q.qid] = (state.errors[q.qid] || 0) + 1;
+  }
+  saveState();
+
+  document.getElementById("hudScore").textContent = "✅ " + quiz.score;
+  document.getElementById("hudStreak").textContent = "🔥 " + quiz.streak;
+
+  const fb = document.getElementById("qFeedback");
+  fb.className = "feedback-box show " + (isCorrect ? "fb-ok" : "fb-err");
+  fb.innerHTML = isCorrect
+    ? "<strong>✅ Exact !</strong> " + q.pathoName + " — <em>" + q.fieldLabel + "</em> : " + q.answer
+    : "<strong>❌ Pas tout à fait.</strong><br><strong>Bonne réponse (" + q.fieldLabel + ") :</strong> " + q.answer;
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.style.display = "inline-flex";
+  nextBtn.textContent = (!quiz.infinite && quiz.index + 1 >= quiz.queue.length) ? "Voir le résultat 🏁" : "Question suivante ➡️";
+}
+
+function nextQuestion() {
+  quiz.index++;
+  renderQuestion();
+}
+
+function quitQuiz() {
+  if (quiz.index > 0) showSummary();
+  else showView("home");
+}
+
+function showSummary() {
+  const total = quiz.answered ? quiz.index + 1 : quiz.index;
+  const pct = total ? Math.round((quiz.score / total) * 100) : 0;
+  document.getElementById("sumTitle").textContent = pct >= 80 ? "🎉 Excellent travail !" : pct >= 50 ? "👍 Bien joué, continue !" : "💪 À retravailler !";
+  document.getElementById("sumScore").textContent = quiz.score + " / " + total + " (" + pct + "%)";
+  const errCount = Object.keys(state.errors).length;
+  document.getElementById("sumSub").textContent = errCount
+    ? ("Tu as actuellement " + errCount + " association(s) dans « Mes Erreurs ».")
+    : "Aucune erreur en attente !";
+  document.getElementById("sumErrBtn").style.display = errCount ? "inline-flex" : "none";
+  showView("summary");
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!document.getElementById("view-quiz").classList.contains("active")) return;
+  if (!quiz.answered && ["1", "2", "3", "4"].includes(e.key)) {
+    const idx = parseInt(e.key, 10) - 1;
+    if (idx < quiz.currentOptions.length) selectOption(idx);
+  } else if (quiz.answered && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    nextQuestion();
+  }
+});
+
+// ==================== INIT ====================
+loadState();
+updateErrBadges();
+</script>
+</body>
+</html>
